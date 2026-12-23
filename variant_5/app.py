@@ -1,21 +1,40 @@
-from flask import Flask, redirect, render_template, request, url_for
+from secrets import token_hex
+
+from flask import Flask, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
+app.secret_key = token_hex(32)
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/")
 def index():
+    return redirect(url_for("profile" if "username" in session else "login"))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = None
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        if not name:
-            return render_template("index.html", error="Введите имя."), 400
-        return redirect(url_for("hello", name=name))
-    return render_template("index.html")
+        username = request.form.get("username")
+        password = request.form.get("password")
+        if username == "admin" and password == "1234":
+            session["username"] = username
+            return redirect(url_for("profile"))
+        error = "Неверный логин или пароль."
+    return render_template("index.html", error=error)
 
 
-@app.route("/hello/<path:name>")
-def hello(name):
-    return render_template("hello.html", name=name)
+@app.route("/profile")
+def profile():
+    if "username" not in session:
+        return redirect(url_for("login"))
+    return render_template("hello.html", name=session["username"])
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 
 if __name__ == "__main__":

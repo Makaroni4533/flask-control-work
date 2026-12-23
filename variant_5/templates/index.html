@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Приветствие</h1>
-{% if error %}<p>{{ error }}</p>{% endif %}
+<h1>Вход</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
 <form method="post">
-  <label>Имя <input name="name" required></label>
-  <button>Отправить</button>
+  <p><label>Логин <input name="username" required></label></p>
+  <p><label>Пароль <input type="password" name="password" required></label></p>
+  <button>Войти</button>
 </form>
 {% endblock %}

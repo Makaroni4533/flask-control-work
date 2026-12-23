@@ -6,7 +6,14 @@
   <style>body{font:16px system-ui;max-width:680px;margin:40px auto;padding:0 16px}input,button{padding:6px}</style>
 </head>
 <body>
-  <nav><a href="{{ url_for('index') }}">Главная</a></nav>
+  <nav>
+    {% if 'username' in session %}
+      <a href="{{ url_for('profile') }}">Профиль</a> ·
+      <a href="{{ url_for('logout') }}">Выйти</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Вход</a>
+    {% endif %}
+  </nav>
   {% block content %}{% endblock %}
 </body>
 </html>

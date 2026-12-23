@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Регистрация</title>
+<style>
+  body{font:16px system-ui;max-width:420px;margin:40px auto;padding:0 16px}
+  input{display:block;width:100%;box-sizing:border-box;padding:9px;margin:5px 0}
+  small{color:#a12032}
+</style>
+<h1>Регистрация</h1>
+{% if success %}
+  <h2>Форма заполнена верно</h2>
+  <p>Имя — {{ form.username.data }}</p>
+  <p>Почта — {{ form.email.data }}</p>
+  <p>Возраст — {{ form.age.data }}</p>
+  <a href="/">Заполнить снова</a>
+{% else %}
+  <p>Имя от 3 символов, пароль от 6, возраст от 1 до 120 лет.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% if form.csrf_token.errors %}<small>Обновите страницу и повторите отправку.</small>{% endif %}
+    {% for field in [form.username, form.email, form.password, form.confirm_password, form.age] %}
+      <p>{{ field.label }} {{ field() }}
+      {% for error in field.errors %}<small>{{ error }}</small>{% endfor %}</p>
+    {% endfor %}
+    {{ form.submit() }}
+  </form>
+{% endif %}
+</html>
