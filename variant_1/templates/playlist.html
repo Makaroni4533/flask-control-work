@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<p>Общая длительность: {{ tracks|sum(attribute='seconds')|duration }}</p>
+<ul>
+{% for track in tracks %}
+  <li><a href="{{ url_for('track_detail', track_id=track.id) }}">{{ track.title }}</a> — {{ track.artist }} ·
+    <a href="{{ url_for('genre', genre=track.genre) }}">{{ track.genre }}</a> · {{ track.seconds|duration }}</li>
+{% else %}
+  <li>Треки не найдены.</li>
+{% endfor %}
+</ul>
+{% endblock %}

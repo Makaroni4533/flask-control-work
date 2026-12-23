@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<p>Категории
+{% for category in categories %}
+  <a href="{{ url_for('category_tasks', id=category.id) }}">{{ category.name }}</a>
+{% endfor %}
+</p>
+{% for task in tasks %}
+<article>
+  <h2>{{ task.title }}</h2>
+  <p>{{ task.description }}</p>
+  <p>{{ task.category.name }} · {{ "Выполнена" if task.done else "В работе" }} · {{ task.created_at.strftime("%d.%m.%Y") }}</p>
+  <form action="{{ url_for('toggle', id=task.id) }}" method="post"><button>Сменить статус</button></form>
+  <form action="{{ url_for('delete', id=task.id) }}" method="post"><button>Удалить</button></form>
+</article>
+{% else %}
+<p>Задач пока нет.</p>
+{% endfor %}
+{% endblock %}

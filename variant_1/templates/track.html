@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ track.title }}</h1>
+<p>Исполнитель: {{ track.artist }}</p>
+<p>Жанр: <a href="{{ url_for('genre', genre=track.genre) }}">{{ track.genre }}</a></p>
+<p>Длительность: {{ track.seconds|duration }}</p>
+<p>Прослушиваний: {{ track.plays }}</p>
+<form action="{{ url_for('play', track_id=track.id) }}" method="post"><button>Прослушать</button></form>
+{% endblock %}

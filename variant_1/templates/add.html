@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новый трек</h1>
+{% if error %}<p>{{ error }}</p>{% endif %}
+<form method="post">
+  <p><label>Название <input name="title" required></label></p>
+  <p><label>Исполнитель <input name="artist" required></label></p>
+  <p><label>Жанр <input name="genre" required></label></p>
+  <p><label>Длительность в секундах <input type="number" name="seconds" min="1" required></label></p>
+  <button>Добавить</button>
+</form>
+{% endblock %}
