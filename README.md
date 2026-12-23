@@ -89,19 +89,7 @@ python -m flask --app app run --port 5001
 
 Откройте http://127.0.0.1:5001/tasks. После остановки вернитесь в корень командой `cd ..`.
 
-## 3. Тесты
-
-Из корня репозитория перейдите в папку нужного варианта и запустите тесты.
-
-```text
-cd variant_1
-python -m unittest discover -s tests
-cd ..
-```
-
-Для вариантов 4 и 5 замените `variant_1` на `variant_4` или `variant_5`. При успешном завершении появится `OK`.
-
-## 4. Если возникла ошибка
+## 3. Если возникла ошибка
 
 - **python не найден** — проверьте установку Python и команду `python --version`. На macOS и Linux до активации окружения используйте `python3`.
 - **No module named flask** — активируйте окружение и повторите установку из корня: `python -m pip install -r requirements.txt`.
