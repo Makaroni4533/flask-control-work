@@ -8,6 +8,7 @@
   small{color:#a12032}
 </style>
 <h1>Регистрация</h1>
+{# После проверки показываем только открытые данные. Пароль остаётся скрытым. #}
 {% if success %}
   <h2>Форма заполнена верно</h2>
   <p>Имя — {{ form.username.data }}</p>
@@ -17,8 +18,12 @@
 {% else %}
   <p>Имя от 3 символов, пароль от 6, возраст от 1 до 120 лет.</p>
   <form method="post" novalidate>
+    {# hidden_tag() выводит скрытое поле csrf_token. Браузер отправляет его
+       вместе с остальными полями формы при нажатии на кнопку. #}
     {{ form.hidden_tag() }}
+    {# Если токен устарел или отсутствует, предлагаем заново загрузить форму. #}
     {% if form.csrf_token.errors %}<small>Обновите страницу и повторите отправку.</small>{% endif %}
+    {# Для каждого поля выводим подпись, поле ввода и ошибки его проверки. #}
     {% for field in [form.username, form.email, form.password, form.confirm_password, form.age] %}
       <p>{{ field.label }} {{ field() }}
       {% for error in field.errors %}<small>{{ error }}</small>{% endfor %}</p>
